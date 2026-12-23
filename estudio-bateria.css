@@ -298,6 +298,7 @@ h2 { margin:0; font-size:1.35rem; letter-spacing:-.03em; }
   min-height: clamp(12rem, 28vw, 21rem);
 }
 .video-inicio {
+  display: block;
   width: min(100%, 30rem);
   aspect-ratio: 16 / 9;
   margin-inline: auto;
