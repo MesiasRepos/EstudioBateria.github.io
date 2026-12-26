@@ -331,7 +331,6 @@ main h1, .hero-copy, .sugerencias-form, .admin-page form { margin-inline: auto; 
 .hero-actions, .contact-options { justify-content: center; }
 main > section > .section-heading { align-items: center; justify-content: center; }
 #inicio .intro-texto { width: min(100%, 29rem); justify-self: center; }
-#inicio .intro-texto .hero-copy { text-align: center; hyphens: none; }
 @media (min-width: 761px) {
   #inicio .intro-texto { width: min(80%, 29rem); }
 }
