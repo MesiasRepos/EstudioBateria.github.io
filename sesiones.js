@@ -23,7 +23,7 @@ const paradiddleList = document.querySelector('#patrones-paradiddle');
 function addParadiddle(pattern, index) {
   const item = scoreTemplate.cloneNode(true);
   item.querySelectorAll('.compases svg')[1].remove();
-  item.querySelector('figcaption').textContent = localized('Ejercicio') + ' ' + (index + 1);
+  item.querySelector('figcaption').textContent = 'Ejercicio ' + (index + 1);
   const hands = pattern.replaceAll(' ', '');
   item.querySelectorAll('tspan').forEach((note, i) => { note.textContent = hands[i]; });
   paradiddleList.append(item);
@@ -59,12 +59,12 @@ function prepareScore(figure, addPractice) {
   function buttonGroup(title, names, choose) {
     const group = document.createElement('fieldset');
     const legend = document.createElement('legend');
-    legend.textContent = localized(title);
+    legend.textContent = title;
     group.append(legend);
     const buttons = names.map((name, index) => {
       const button = document.createElement('button');
       button.type = 'button';
-      button.textContent = localized(name);
+      button.textContent = name;
       button.addEventListener('click', () => {
         choose(index);
         update();
@@ -96,7 +96,7 @@ function prepareScore(figure, addPractice) {
       });
     });
     const selected = positions.slice(0, quantity).sort((a, b) => a - b);
-    summary.textContent = quantity ? localized('Bombo en ', 'Kick on ') + selected.map(n => n + 1).join(localized(' y ', ' and ')) + localized(' de cada 4', ' of every 4') : localized('Variantes de bombo · Solo manos');
+    summary.textContent = quantity ? 'Bombo en ' + selected.map(n => n + 1).join(' y ') + ' de cada 4' : 'Variantes de bombo · Solo manos';
     notes.forEach((note, index) => {
       const kick = selected.includes(index % cycleLength);
       note.textContent = kick ? 'B' : original[index];
@@ -105,7 +105,7 @@ function prepareScore(figure, addPractice) {
     });
     measures.forEach((measure, index) => {
       const letters = notes.slice(index * 8, (index + 1) * 8).map(note => note.textContent);
-      measure.setAttribute('aria-label', localized('Compás ', 'Bar ') + (index + 1) + ': ' + letters.join(' '));
+      measure.setAttribute('aria-label', 'Compás ' + (index + 1) + ': ' + letters.join(' '));
     });
   }
   update();
@@ -144,7 +144,7 @@ function prepareCombination(root, patterns, addPractice) {
   const preview = root.querySelector('.combinacion-resultado');
   controls.forEach((group, index) => {
     const picker = group.querySelector('select');
-    patterns.forEach((_, i) => picker.add(new Option(localized('Ejercicio') + ' ' + (i + 1), i)));
+    patterns.forEach((_, i) => picker.add(new Option('Ejercicio ' + (i + 1), i)));
     picker.value = String(index);
   });
   function updateCombination() {
@@ -160,7 +160,7 @@ function prepareCombination(root, patterns, addPractice) {
     item.querySelectorAll('.compases svg')[1].remove();
     const figure = item.querySelector('figure');
     figure.querySelector('figcaption').textContent = selections.map(({ exercise, quarter }) =>
-      localized('Ej. ', 'Ex. ') + (exercise + 1) + localized(' · cuatrina ', ' · group ') + (quarter + 1)
+      'Ej. ' + (exercise + 1) + ' · cuatrina ' + (quarter + 1)
     ).join(' + ');
     figure.querySelectorAll('tspan').forEach((note, i) => { note.textContent = pattern[i]; });
     preview.replaceChildren(figure);

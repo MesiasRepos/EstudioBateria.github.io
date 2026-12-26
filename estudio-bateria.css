@@ -31,33 +31,6 @@ main { min-width:0; padding:34px 42px 42px; }
 .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:46px; }
 .crumb { color:#2c7f84; font-size:.84rem; font-weight:750; }
 .actions { display:flex; align-items:center; gap:10px; }
-#inicio .topbar { flex-wrap: wrap; }
-#inicio .actions { margin-inline-start: auto; }
-.idiomas { display: inline-flex; align-items: center; gap: .2rem; padding: .2rem; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); }
-.bandera {
-  display: inline-block; flex: none; width: 1.15rem; height: 1.15rem; border-radius: 50%;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 24%, transparent);
-}
-.bandera-co { background: linear-gradient(#ffcd00 50%, #003087 50% 75%, #c8102e 75%); }
-.bandera-us { background: url("assets/bandera-eeuu.svg") left center / auto 100%; }
-.idiomas button {
-  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
-  min-height: 40px; padding: .4rem .85rem; border: 1px solid transparent; border-radius: 14px;
-  font: inherit; font-size: .92rem; font-weight: 650; color: var(--teal-dark); background: transparent;
-}
-.idiomas button[aria-pressed=true] {
-  color: var(--paper); background: var(--teal-dark); box-shadow: 0 2px 6px color-mix(in srgb, var(--teal) 24%, transparent);
-}
-@media (hover: hover) {
-  .idiomas button:hover { background: color-mix(in srgb, var(--teal-dark) 12%, transparent); border-color: var(--teal-dark); }
-  .idiomas button[aria-pressed=true]:hover { background: color-mix(in srgb, var(--teal-dark) 85%, var(--ink)); }
-}
-.idiomas button:active { box-shadow: inset 0 2px 4px rgba(0,0,0,.24); }
-@media (prefers-reduced-motion: no-preference) {
-  .idiomas button { transition: background-color .16s, border-color .16s, box-shadow .16s, transform .12s; }
-  .idiomas button:active { transform: translateY(1px) scale(.96); }
-}
-.idiomas button:focus-visible { outline: 2px solid var(--teal-dark); outline-offset: 2px; }
 .icon-button { display:grid; place-items:center; width:39px; height:39px; border:1px solid rgba(255,255,255,.8); border-radius:50%; color:var(--teal-dark); background:rgba(255,255,255,.42); }
 .profile { display:flex; align-items:center; gap:9px; padding-left:7px; font-size:.84rem; font-weight:700; }
 .avatar { display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,#ffd7ad,#dd8f70); color:white; font-size:.75rem; }
@@ -357,6 +330,8 @@ main h1, main > .hero-copy, main > section > .hero-copy, .galeria h2, .contact-h
 main h1, .hero-copy, .sugerencias-form, .admin-page form { margin-inline: auto; }
 .hero-actions, .contact-options { justify-content: center; }
 main > section > .section-heading { align-items: center; justify-content: center; }
+#inicio .perfil { max-width: 58rem; margin: clamp(1.25rem, 3vw, 2rem) auto 0; align-items: center; }
+#inicio .perfil .hero-copy { max-width: 40ch; margin: 0; text-align: start; }
 #inicio .video-inicio { align-self: center; min-width: 0; }
 #inicio h1 { text-align: center; margin-inline: auto; font-size: clamp(2.45rem, 4.5vw, 4rem); line-height: 1.04; text-wrap: balance; }
 #inicio .eyebrow { text-align: center; text-transform: none; letter-spacing: .025em; }

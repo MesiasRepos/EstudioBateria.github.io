@@ -7,10 +7,9 @@ function suggestionCard(item) {
   const card = document.createElement('article');
   card.className = 'pdf-ficha sugerencia-admin';
   card.innerHTML = '<div><h2></h2><p></p><p></p></div><div class="delete-actions"><button class="secondary" type="button">Eliminar</button><div hidden><p>¿Estás seguro de eliminar esta sugerencia?</p><button class="secondary" type="button">Cancelar</button><button class="primary" type="button">Sí, eliminar</button></div><output role="status"></output></div>';
-  translateFragment(card);
-  card.querySelector('h2').textContent = item.nombre || localized('Anónimo');
+  card.querySelector('h2').textContent = item.nombre || 'Anónimo';
   const [meta, message] = card.querySelectorAll('p');
-  meta.textContent = [item.correo, new Date(item.creada_en).toLocaleString(localized('es-CO', 'en-US'))].filter(Boolean).join(' · ');
+  meta.textContent = [item.correo, new Date(item.creada_en).toLocaleString('es-CO')].filter(Boolean).join(' · ');
   message.textContent = item.mensaje;
   const [remove, cancel, confirm] = card.querySelectorAll('button');
   const prompt = cancel.parentElement;
@@ -22,9 +21,9 @@ function suggestionCard(item) {
       const { data, error } = await adminSupabase.from('sugerencias').delete().eq('id', item.id).select('id').single();
       if (error || !data) throw new Error();
       card.remove();
-      if (!list.children.length) list.textContent = localized('No hay sugerencias pendientes.');
+      if (!list.children.length) list.textContent = 'No hay sugerencias pendientes.';
     } catch {
-      card.querySelector('output').textContent = localized('No se pudo eliminar. Comprueba los permisos y vuelve a intentarlo.');
+      card.querySelector('output').textContent = 'No se pudo eliminar. Comprueba los permisos y vuelve a intentarlo.';
     } finally {
       confirm.disabled = cancel.disabled = false;
     }
@@ -34,9 +33,9 @@ function suggestionCard(item) {
 async function loadSuggestions() {
   const { data, error } = await adminSupabase.from('sugerencias').select('*').order('creada_en', { ascending: false });
   if (panel.hidden) return;
-  if (error) { list.textContent = localized('No se pudieron cargar las sugerencias.'); return; }
+  if (error) { list.textContent = 'No se pudieron cargar las sugerencias.'; return; }
   list.replaceChildren(...data.map(suggestionCard));
-  if (!data.length) list.textContent = localized('No hay sugerencias pendientes.');
+  if (!data.length) list.textContent = 'No hay sugerencias pendientes.';
 }
 const loginView = document.querySelector('#login-view');
 adminSupabase.auth.onAuthStateChange((event, session) => {
@@ -56,9 +55,9 @@ login.addEventListener('submit', async event => {
   const { error } = await adminSupabase.auth.signInWithPassword({
     email: data.get('correo'), password: data.get('clave')
   });
-  if (error) status.textContent = localized('No se pudo iniciar sesión. Revisa tus datos.');
+  if (error) status.textContent = 'No se pudo iniciar sesión. Revisa tus datos.';
 });
 document.querySelector('#admin-salir').onclick = async () => {
   const { error } = await adminSupabase.auth.signOut();
-  if (error) window.alert(localized('No se pudo cerrar sesión. Vuelve a intentarlo.'));
+  if (error) window.alert('No se pudo cerrar sesión. Vuelve a intentarlo.');
 };

@@ -45,7 +45,7 @@ function sliderVolumeChannel(slider) {
   function updateVolume() {
     slider.style.setProperty('--nivel', slider.value + '%');
     output.value = slider.value + ' %';
-    slider.setAttribute('aria-valuetext', slider.value + localized(' por ciento', ' percent'));
+    slider.setAttribute('aria-valuetext', slider.value + ' por ciento');
     if (channel && channel.context.state !== 'closed') {
       channel.gain.value = level();
     }

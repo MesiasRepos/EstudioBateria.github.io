@@ -13,7 +13,7 @@ if (suggestionsForm) {
       correo: data.get('correo') || null,
       mensaje: data.get('mensaje')
     });
-    status.textContent = error ? localized('No se pudo enviar. Inténtalo de nuevo.') : localized('Gracias. Tu sugerencia fue enviada.');
+    status.textContent = error ? 'No se pudo enviar. Inténtalo de nuevo.' : 'Gracias. Tu sugerencia fue enviada.';
     if (!error) suggestionsForm.reset();
   });
 }
