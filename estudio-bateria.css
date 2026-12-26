@@ -330,8 +330,7 @@ main h1, main > .hero-copy, main > section > .hero-copy, .galeria h2, .contact-h
 main h1, .hero-copy, .sugerencias-form, .admin-page form { margin-inline: auto; }
 .hero-actions, .contact-options { justify-content: center; }
 main > section > .section-heading { align-items: center; justify-content: center; }
-#inicio .perfil { max-width: 58rem; margin: clamp(1.25rem, 3vw, 2rem) auto 0; align-items: center; }
-#inicio .perfil .hero-copy { max-width: 40ch; margin: 0; text-align: start; }
+#inicio .intro-texto { width: min(100%, 29.5rem); justify-self: center; }
 #inicio .video-inicio { align-self: center; min-width: 0; }
 #inicio h1 { text-align: center; margin-inline: auto; font-size: clamp(2.45rem, 4.5vw, 4rem); line-height: 1.04; text-wrap: balance; }
 #inicio .eyebrow { text-align: center; text-transform: none; letter-spacing: .025em; }
