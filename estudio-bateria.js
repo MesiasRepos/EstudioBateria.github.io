@@ -7,12 +7,19 @@ const incomingTheme = localPage && new URLSearchParams(location.search).get('tem
 let savedTheme;
 try { savedTheme = localStorage.getItem(themeKey); } catch {}
 
+function updateThemeButton(dark) {
+  const english = document.documentElement.lang === 'en';
+  theme.setAttribute('aria-label', english ? 'Dark mode' : 'Modo oscuro');
+  theme.setAttribute('aria-pressed', String(dark));
+  theme.title = english
+    ? (dark ? 'Switch to light mode' : 'Switch to dark mode')
+    : (dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+  theme.textContent = dark ? '☀' : '☾';
+}
+
 function applyTheme(dark) {
   document.documentElement.classList.toggle('dark', dark);
-  theme.setAttribute('aria-label', 'Modo oscuro');
-  theme.setAttribute('aria-pressed', String(dark));
-  theme.title = dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
-  theme.textContent = dark ? '☀' : '☾';
+  updateThemeButton(dark);
   document.querySelector('meta[name="theme-color"]').content = dark ? '#102228' : '#eef5f5';
   if (localPage) {
     // El almacenamiento de archivos locales puede ser distinto para cada página.
@@ -38,4 +45,29 @@ if (incomingTheme === 'oscuro' || incomingTheme === 'claro') {
   applyTheme(savedTheme === 'oscuro');
 }
 theme.addEventListener('click', () => rememberTheme(!document.documentElement.classList.contains('dark')));
+const languagePicker = document.querySelector('.idiomas');
+if (languagePicker) {
+  const buttons = languagePicker.querySelectorAll('[data-lang]');
+  const translations = [];
+  for (const [key, attribute] of [['data-en', null], ['data-en-label', 'aria-label'], ['data-en-title', 'title']]) {
+    for (const node of document.querySelectorAll('[' + key + ']')) {
+      translations.push({ node, attribute, es: attribute ? node.getAttribute(attribute) : node.textContent, en: node.getAttribute(key) });
+    }
+  }
+  function showLanguage(language) {
+    document.documentElement.lang = language;
+    for (const entry of translations) {
+      if (entry.attribute) entry.node.setAttribute(entry.attribute, entry[language]);
+      else entry.node.textContent = entry[language];
+    }
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.lang === language));
+    updateThemeButton(document.documentElement.classList.contains('dark'));
+  }
+  const languageKey = 'estudio-bateria-idioma';
+  try { if (localStorage.getItem(languageKey) === 'en') showLanguage('en'); } catch {}
+  for (const button of buttons) button.addEventListener('click', () => {
+    showLanguage(button.dataset.lang);
+    try { localStorage.setItem(languageKey, button.dataset.lang); } catch {}
+  });
+}
 document.querySelectorAll('.nav a').forEach(link => link.addEventListener('click', () => { document.querySelectorAll('.nav a').forEach(item => item.classList.remove('active')); link.classList.add('active'); }));

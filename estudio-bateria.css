@@ -31,6 +31,13 @@ main { min-width:0; padding:34px 42px 42px; }
 .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:46px; }
 .crumb { color:#2c7f84; font-size:.84rem; font-weight:750; }
 .actions { display:flex; align-items:center; gap:10px; }
+#inicio .topbar { flex-wrap: wrap; }
+#inicio .actions { margin-inline-start: auto; }
+.idiomas { display: inline-flex; align-items: center; gap: .15rem; padding: .15rem; border: 1px solid var(--muted); border-radius: 2rem; }
+.idiomas span { margin-inline: .4rem .15rem; }
+.idiomas button { min-height: 40px; padding: .35rem .65rem; border: 0; border-radius: inherit; background: transparent; color: var(--ink); font-weight: 650; }
+.idiomas button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+.idiomas button:focus-visible { outline: 2px solid var(--teal-dark); outline-offset: 2px; }
 .icon-button { display:grid; place-items:center; width:39px; height:39px; border:1px solid rgba(255,255,255,.8); border-radius:50%; color:var(--teal-dark); background:rgba(255,255,255,.42); }
 .profile { display:flex; align-items:center; gap:9px; padding-left:7px; font-size:.84rem; font-weight:700; }
 .avatar { display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,#ffd7ad,#dd8f70); color:white; font-size:.75rem; }
@@ -299,7 +306,7 @@ h2 { margin:0; font-size:1.35rem; letter-spacing:-.03em; }
 }
 .video-inicio {
   display: block;
-  width: min(100%, 30rem);
+  width: 100%;
   aspect-ratio: 16 / 9;
   margin-inline: auto;
   overflow: hidden;
@@ -326,12 +333,16 @@ h2 { margin:0; font-size:1.35rem; letter-spacing:-.03em; }
   .nav a { width: 19%; }
 }
 .mesa-card { margin-top: 0; }
-main h1, main > .hero-copy, main > section > .hero-copy, #inicio .hero, .galeria h2, .contact-heading, .admin-header { text-align: center; }
+main h1, main > .hero-copy, main > section > .hero-copy, .galeria h2, .contact-heading, .admin-header { text-align: center; }
 main h1, .hero-copy, .sugerencias-form, .admin-page form { margin-inline: auto; }
 .hero-actions, .contact-options { justify-content: center; }
 main > section > .section-heading { align-items: center; justify-content: center; }
-#inicio .hero { grid-template-columns: minmax(0, 1fr); }
-#inicio h1 { max-width: 19ch; font-size: clamp(2.45rem, 6vw, 5rem); line-height: 1.04; text-wrap: balance; }
+#inicio .hero { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(1.5rem, 4vw, 4rem); }
+#inicio h1 { margin-inline: 0; text-align: start; font-size: clamp(2.45rem, 4.5vw, 4rem); line-height: 1.04; text-wrap: balance; }
+#inicio .hero-copy { margin: 1rem 0 0; max-width: 58ch; }
+@media (max-width: 760px) {
+  #inicio .hero { grid-template-columns: minmax(0, 1fr); }
+}
 #inicio .eyebrow { text-transform: none; letter-spacing: .025em; }
 .biblioteca-inicio { margin-top: 1rem; }
 @media (prefers-reduced-motion: no-preference) {
