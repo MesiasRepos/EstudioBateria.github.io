@@ -49,7 +49,7 @@
     cancelAnimationFrame(active.frame);
     active.lit?.forEach(node => node.classList.remove("golpe-activo"));
     active.ctx.close().catch(() => {});
-    active.button.textContent = 'Reproducir';
+    active.button.textContent = localized('Reproducir');
     if (active.counter) active.counter.textContent = '';
     active = null;
   }
@@ -59,7 +59,7 @@
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
     const session = { ctx, card, button, counter: card.querySelector('.bass-countdown') };
     active = session;
-    button.textContent = 'Detener';
+    button.textContent = localized('Detener');
     try {
       await ctx.resume();
       if (active !== session) return;
@@ -85,7 +85,7 @@
           const elapsed = Math.max(0, ctx.currentTime - startTime);
           const tempo = tempoAt(ctx.currentTime);
           const more = mode > 0 ? tempo < 300 : mode < 0 && tempo > 20;
-          const label = tempo + ' BPM' + (more ? ' · Próximo cambio en ' + Math.ceil(seconds - elapsed % seconds) + ' s' : '');
+          const label = tempo + ' BPM' + (more ? localized(' · Próximo cambio en ', ' · Next change in ') + Math.ceil(seconds - elapsed % seconds) + ' s' : '');
           if (session.counter.textContent !== label) session.counter.textContent = label;
         }
         time = Math.max(time, ctx.currentTime);
@@ -117,7 +117,7 @@
       highlight();
       session.timer = setInterval(schedule, 25);
     } catch {
-      if (active === session) { stop(); button.textContent = 'Reintentar audio'; }
+      if (active === session) { stop(); button.textContent = localized('Reintentar audio'); }
     }
   }
   function staff(bar, half) {
@@ -141,7 +141,7 @@
     patterns.forEach((row,index) => {
       const bar = row.replaceAll(' ','');
       const item = document.createElement('li');
-      item.innerHTML = '<figure><figcaption>Ejercicio '+(index+1)+'</figcaption><div class="compases"></div></figure>';
+      item.innerHTML = '<figure><figcaption>'+localized('Ejercicio')+' '+(index+1)+'</figcaption><div class="compases"></div></figure>';
       const figure = item.querySelector('figure');
       const drawing = figure.querySelector('.compases');
       const segments = compact ? [...new Set(bar.match(/.{1,8}/g))] : [bar.repeat(2)];
@@ -162,12 +162,12 @@
         const choices = document.createElement('div');
         choices.className = 'bass-tramos';
         choices.setAttribute('role', 'group');
-        choices.setAttribute('aria-label', 'Tramos del ejercicio ' + (index + 1));
+        choices.setAttribute('aria-label', localized('Tramos del ejercicio ', 'Sections of exercise ') + (index + 1));
         segments.forEach((_, i) => {
           const button = document.createElement('button');
           button.type = 'button';
           button.className = 'secondary';
-          button.textContent = 'Tramo ' + (i + 1);
+          button.textContent = localized('Tramo ', 'Section ') + (i + 1);
           button.setAttribute('aria-pressed', String(i === 0));
           button.onclick = () => {
             selectSegment(i);
@@ -194,6 +194,7 @@
       <label class="mezcla">Volumen del metrónomo<input type="range" min="0" max="100" value="80"><output>80 %</output></label>
       <output class="bass-countdown"></output>`);
     const clickVolume = sliderVolumeChannel(card.querySelector('[type=range]'));
+    translateFragment(card);
     const mode = card.querySelector('select:not(.audio-mode)');
     const [,step,interval] = card.querySelectorAll('input[type=number]');
     mode.onchange = () => {

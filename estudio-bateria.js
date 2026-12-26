@@ -62,9 +62,14 @@ if (languagePicker) {
     }
     for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.lang === language));
     updateThemeButton(document.documentElement.classList.contains('dark'));
+    updateLocalLanguageLinks();
+    if (localPage && fileLanguage) {
+      const url = new URL(location.href);
+      url.searchParams.set('idioma', language);
+      try { history.replaceState(null, '', url); } catch {}
+    }
   }
-  const languageKey = 'estudio-bateria-idioma';
-  try { if (localStorage.getItem(languageKey) === 'en') showLanguage('en'); } catch {}
+  showLanguage(document.documentElement.lang);
   for (const button of buttons) button.addEventListener('click', () => {
     showLanguage(button.dataset.lang);
     try { localStorage.setItem(languageKey, button.dataset.lang); } catch {}

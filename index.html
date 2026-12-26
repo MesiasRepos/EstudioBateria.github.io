@@ -23,27 +23,29 @@
         <header class="topbar"><span class="crumb" data-en="STUDIO / HOME">ESTUDIO / INICIO</span>
           <div class="actions">
             <div class="idiomas" role="group" aria-label="Idioma de inicio" data-en-label="Homepage language">
-              <span aria-hidden="true">🌐</span>
-              <button type="button" lang="es" data-lang="es" aria-pressed="true">Español</button>
-              <button type="button" lang="en" data-lang="en" aria-pressed="false">English</button>
+              <button type="button" lang="es" data-lang="es" aria-pressed="true"><span class="bandera bandera-co" aria-hidden="true"></span>Español</button>
+              <button type="button" lang="en" data-lang="en" aria-pressed="false"><span class="bandera bandera-us" aria-hidden="true"></span>English</button>
             </div>
             <button class="icon-button" id="themeBtn" type="button" aria-label="Modo oscuro" aria-pressed="false">☾</button>
           </div>
         </header>
-        <section class="hero">
-          <div>
+        <section aria-labelledby="intro-title">
             <p class="eyebrow" data-en="Created by Tomás Mesías">Desarrollado por Tomás Mesías</p>
-            <h1 data-en="Hand and foot coordination on the drums">Manos y pies en la batería</h1>
+            <h1 id="intro-title" data-en="Hand and foot coordination on the drums">Manos y pies en la batería</h1>
+          <div class="perfil">
+            <div>
             <p class="hero-copy" data-en="Here are the exercises I use to work on coordination. Listen to the 40 drum rudiments and follow each stroke on the score as it plays.">Aquí reuní los ejercicios que uso para trabajar la coordinación. Puedes escuchar los 40 rudimentos fundamentales y seguir cada golpe en la partitura mientras suena.</p>
             <p class="hero-copy" data-en="Try a Stick Control pattern or a paradiddle with your hands first, then move one stroke to the kick drum. You’ll find more footwork patterns in Bass Control. Start at a comfortable tempo and turn up the metronome once the pattern feels steady.">Prueba un patrón de Stick Control o un paradiddle primero con las manos y luego pasa un golpe al bombo. En Bass Control encontrarás más combinaciones para los pies. Empieza a un tempo cómodo y súbelo con el metrónomo cuando el patrón te salga parejo.</p>
-          </div>
+            </div>
           <iframe class="video-inicio" title="Video de Estudio Batería en YouTube" data-en-title="Estudio Batería video on YouTube"
             src="https://www.youtube-nocookie.com/embed/jjT2urvh4hU"
             referrerpolicy="strict-origin-when-cross-origin"
             allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          </div>
         </section>
       </main>
     </div>
+    <script src="idiomas.js"></script>
     <script src="estudio-bateria.js"></script>
   </body>
 </html>

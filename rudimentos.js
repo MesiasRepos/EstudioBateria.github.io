@@ -72,7 +72,7 @@ const families = ['Redobles', 'Paradiddles', 'Flams', 'Drags'];
 const groups = families.map(name => {
   const section = document.createElement('section');
   const title = document.createElement('h2');
-  title.textContent = name;
+  title.textContent = localized(name);
   const grid = document.createElement('div');
   grid.className = 'rudiment-grid';
   section.append(title, grid);
@@ -138,8 +138,8 @@ function addRudiment([name, events], i) {
   score.innerHTML = wrappedNotation(events);
   const listen = document.createElement('button');
   listen.className = 'secondary';
-  listen.textContent = 'Escuchar';
-  listen.setAttribute('aria-label', 'Escuchar ' + name);
+  listen.textContent = localized('Escuchar');
+  listen.setAttribute('aria-label', localized('Escuchar') + ' ' + name);
   listen.addEventListener('click', () => {
     stop();
     if (activeCard) activeCard.querySelector('button').hidden = false;
@@ -168,7 +168,7 @@ function stop() {
   if (context) context.close().catch(() => {});
   context = null;
   bpm.disabled = false;
-  play.textContent = 'Reproducir';
+  play.textContent = localized('Reproducir');
   statusText.textContent = '';
   document.querySelector('.nota.activa')?.classList.remove('activa');
 }
@@ -229,7 +229,7 @@ play.addEventListener('click', async () => {
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
     context = ctx;
     bpm.disabled = true;
-    play.textContent = 'Detener';
+    play.textContent = localized('Detener');
     await ctx.resume();
     if (ctx !== context) return;
     const bank = snareBank(ctx);
@@ -281,7 +281,7 @@ play.addEventListener('click', async () => {
     highlight();
   } catch {
     stop();
-    statusText.textContent='No se pudo iniciar el audio.';
+    statusText.textContent=localized('No se pudo iniciar el audio.');
   }
 });
 window.addEventListener('pagehide', stop);
