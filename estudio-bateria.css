@@ -334,7 +334,10 @@ main h1, main > .hero-copy, main > section > .hero-copy, .galeria h2, .contact-h
 main h1, .hero-copy, .sugerencias-form, .admin-page form { margin-inline: auto; }
 .hero-actions, .contact-options { justify-content: center; }
 main > section > .section-heading { align-items: center; justify-content: center; }
-#inicio .intro-texto { width: min(100%, 29rem); justify-self: center; }
+#inicio .perfil { width: min(100%, 29rem); margin-inline: auto; }
+@media (max-width: 760px) {
+  #inicio .topbar { margin-bottom: 2rem; }
+}
 @media (min-width: 761px) {
   #inicio {
     flex: 1;
@@ -343,9 +346,12 @@ main > section > .section-heading { align-items: center; justify-content: center
     padding-block: 2rem;
   }
   #inicio .topbar { align-self: start; margin-bottom: 1.5rem; }
-  #inicio > section { grid-row: 2; }
-  #inicio .perfil { margin-top: clamp(2rem, 5vh, 4rem); }
-  #inicio .intro-texto { width: min(80%, 29rem); }
+  #inicio > section { grid-row: 2; margin-bottom: clamp(2rem, 6vh, 5rem); }
+  #inicio .perfil {
+    width: min(100%, 61rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: clamp(2rem, 5vh, 4rem);
+  }
 }
 #inicio .video-inicio { align-self: center; min-width: 0; }
 #inicio h1 { text-align: center; margin-inline: auto; font-size: clamp(2.45rem, 4.5vw, 4rem); line-height: 1.04; text-wrap: balance; }
