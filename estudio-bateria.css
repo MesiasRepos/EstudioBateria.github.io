@@ -337,13 +337,14 @@ main > section > .section-heading { align-items: center; justify-content: center
 #inicio .intro-texto { width: min(100%, 29rem); justify-self: center; }
 @media (min-width: 761px) {
   #inicio { display: flex; flex: 1; flex-direction: column; }
-  #inicio > section { margin-block: auto; }
-}
-@media (min-width: 761px) and (min-height: 700px) {
-  #inicio > section { margin-bottom: min(6vh, 5rem); }
-  #inicio .perfil { margin-top: clamp(3.5rem, 10vh, 9rem); }
-}
-@media (min-width: 761px) {
+  #inicio > section {
+    flex: 1;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto auto auto minmax(0, 2fr);
+  }
+  #inicio .eyebrow { grid-row: 2; }
+  #inicio h1 { grid-row: 3; }
+  #inicio .perfil { grid-row: 4; margin-top: clamp(2rem, 5vh, 4rem); }
   #inicio .intro-texto { width: min(80%, 29rem); }
 }
 #inicio .video-inicio { align-self: center; min-width: 0; }
