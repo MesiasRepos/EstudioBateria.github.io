@@ -339,6 +339,10 @@ main > section > .section-heading { align-items: center; justify-content: center
   #inicio { display: flex; flex: 1; flex-direction: column; }
   #inicio > section { margin-block: auto; }
 }
+@media (min-width: 761px) and (min-height: 700px) {
+  #inicio > section { margin-bottom: min(6vh, 5rem); }
+  #inicio .perfil { margin-top: clamp(3.5rem, 10vh, 9rem); }
+}
 @media (min-width: 761px) {
   #inicio .intro-texto { width: min(80%, 29rem); }
 }
