@@ -27,10 +27,14 @@
           <article class="pdf-ficha sugerencias-form">
             <h2>Sugerencias</h2>
             <p>Comparte una idea, un ejercicio o una mejora para la página.</p>
-            <form id="sugerencias-form">
+            <form id="sugerencias-form" method="post">
               <label>Nombre (opcional)<input name="nombre" maxlength="80"></label>
               <label>Correo (opcional)<input name="correo" type="email" maxlength="160"></label>
-              <label>Mensaje<textarea name="mensaje" rows="7" maxlength="2000" required></textarea></label>
+              <label>Mensaje<textarea name="mensaje" rows="7" maxlength="1960" required></textarea></label>
+              <p class="aviso-datos">Puedes enviar tu idea sin identificarte. Evita incluir datos sensibles o de otras personas. <a href="PDF/politica-datos-v1.pdf" target="_blank" rel="noopener">Leer la política de tratamiento de datos (PDF)</a>.</p>
+              <label class="consentimiento"><input type="checkbox" name="autorizacion" value="v1" required>
+                <span>He leído la política y autorizo a Tomás Mesías Marín a tratar los datos que envío para gestionar mi sugerencia y responderme si dejo mi correo.</span>
+              </label>
               <button class="primary" type="submit">Enviar sugerencia</button><output id="sugerencias-estado" role="status"></output>
             </form>
           </article>
@@ -50,6 +54,6 @@
     </div>
     <script src="estudio-bateria.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script defer src="sugerencias.js"></script>
+    <script defer src="sugerencias.js?v=consentimiento-1"></script>
   </body>
 </html>
