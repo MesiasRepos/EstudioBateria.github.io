@@ -336,6 +336,10 @@ main h1, .hero-copy, .sugerencias-form, .admin-page form { margin-inline: auto; 
 main > section > .section-heading { align-items: center; justify-content: center; }
 #inicio .intro-texto { width: min(100%, 29rem); justify-self: center; }
 @media (min-width: 761px) {
+  #inicio { display: flex; flex: 1; flex-direction: column; }
+  #inicio > section { margin-block: auto; }
+}
+@media (min-width: 761px) {
   #inicio .intro-texto { width: min(80%, 29rem); }
 }
 #inicio .video-inicio { align-self: center; min-width: 0; }
