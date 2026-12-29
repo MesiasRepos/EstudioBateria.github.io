@@ -336,15 +336,15 @@ main h1, .hero-copy, .sugerencias-form, .admin-page form { margin-inline: auto; 
 main > section > .section-heading { align-items: center; justify-content: center; }
 #inicio .intro-texto { width: min(100%, 29rem); justify-self: center; }
 @media (min-width: 761px) {
-  #inicio { display: flex; flex: 1; flex-direction: column; }
-  #inicio > section {
+  #inicio {
     flex: 1;
     display: grid;
-    grid-template-rows: minmax(0, 1fr) auto auto auto minmax(0, 2fr);
+    grid-template-rows: minmax(max-content, 1fr) auto 1fr;
+    padding-block: 2rem;
   }
-  #inicio .eyebrow { grid-row: 2; }
-  #inicio h1 { grid-row: 3; }
-  #inicio .perfil { grid-row: 4; margin-top: clamp(2rem, 5vh, 4rem); }
+  #inicio .topbar { align-self: start; margin-bottom: 1.5rem; }
+  #inicio > section { grid-row: 2; }
+  #inicio .perfil { margin-top: clamp(2rem, 5vh, 4rem); }
   #inicio .intro-texto { width: min(80%, 29rem); }
 }
 #inicio .video-inicio { align-self: center; min-width: 0; }
